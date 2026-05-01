@@ -1,0 +1,16 @@
+repos:
+  - repo: local
+    hooks:
+      - id: linter
+        name: ruff check
+        entry: ruff check .
+        language: system
+        types: [ python ]
+        pass_filenames: false
+
+      - id: formatter
+        name: ruff format
+        entry: ruff format .
+        language: system
+        types: [ python ]
+        pass_filenames: false

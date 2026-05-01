@@ -1,0 +1,48 @@
+[project]
+name = "pay-flow"
+version = "0.1.0"
+description = "Async payment processing service"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "sqlalchemy[asyncio]>=2.0.35",
+    "asyncpg>=0.29.0",
+    "pydantic-settings>=2.5.0",
+    "aio-pika>=9.4.0",
+    "httpx>=0.27.0",
+    "tenacity>=8.5.0",
+    "loguru==0.7.3",
+    "typer==0.25.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff",
+    "mypy",
+]
+
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+pay-flow = "pay_flow.cli:app_cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["tests*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.format]
+skip-magic-trailing-comma = false
+quote-style = "preserve"
+docstring-code-format = true
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint]
+extend-select = ["TID252"]

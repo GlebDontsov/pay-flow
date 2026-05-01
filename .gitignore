@@ -1,0 +1,34 @@
+# Development, test, and build
+__pycache__/
+.coverage
+.coverage.*
+.env
+.hypothesis/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.tox/
+.venv
+*.cover
+*.egg-info/
+*.log
+*.mypy_cache*
+*.py[cod]
+*.tox
+*venv*
+build/
+dist/
+docs/build/
+docs/source/
+env/
+site/
+venv/
+
+# IDE files
+.vscode/*
+!.vscode/launch.json
+.idea/
+*.code*
+
+tmp/*
+.DS_Store
